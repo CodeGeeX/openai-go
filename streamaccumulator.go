@@ -129,8 +129,8 @@ func (cc *ChatCompletion) accumulateDelta(chunk ChatCompletionChunk) bool {
 			// Clamp negative indices to 0 since the API may send -1 for single tool calls
 			toolIndex := clampToZero(deltaTool.Index)
 
-			choice.Message.ToolCalls = expandToFit(choice.Message.ToolCalls, boundIndex(deltaTool.Index))
-			tool := &choice.Message.ToolCalls[boundIndex(deltaTool.Index)]
+			choice.Message.ToolCalls = expandToFit(choice.Message.ToolCalls, toolIndex)
+			tool := &choice.Message.ToolCalls[toolIndex]
 
 			if deltaTool.ID != "" {
 				tool.ID = deltaTool.ID

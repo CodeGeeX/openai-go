@@ -8,10 +8,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/responses"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
 )
 
 func TestInputItemListWithOptionalParams(t *testing.T) {
@@ -31,7 +31,7 @@ func TestInputItemListWithOptionalParams(t *testing.T) {
 		"response_id",
 		responses.InputItemListParams{
 			After:   openai.String("after"),
-			Include: []responses.ResponseIncludable{responses.ResponseIncludableCodeInterpreterCallOutputs},
+			Include: []responses.ResponseIncludable{responses.ResponseIncludableFileSearchCallResults},
 			Limit:   openai.Int(0),
 			Order:   responses.InputItemListParamsOrderAsc,
 		},

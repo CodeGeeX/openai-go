@@ -1,3 +1,5 @@
+//go:build !linux
+
 package main
 
 import (
@@ -5,7 +7,7 @@ import (
 	"time"
 
 	"github.com/ebitengine/oto/v3"
-	"github.com/openai/openai-go/v2"
+	"github.com/openai/openai-go/v3"
 )
 
 func main() {

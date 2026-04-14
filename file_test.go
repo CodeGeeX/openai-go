@@ -12,9 +12,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
 )
 
 func TestFileNewWithOptionalParams(t *testing.T) {
@@ -30,7 +30,7 @@ func TestFileNewWithOptionalParams(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.Files.New(context.TODO(), openai.FileNewParams{
-		File:    io.Reader(bytes.NewBuffer([]byte("some file contents"))),
+		File:    io.Reader(bytes.NewBuffer([]byte("Example data"))),
 		Purpose: openai.FilePurposeAssistants,
 		ExpiresAfter: openai.FileNewParamsExpiresAfter{
 			Seconds: 3600,

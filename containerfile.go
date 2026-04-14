@@ -13,15 +13,15 @@ import (
 	"net/url"
 	"slices"
 
-	"github.com/openai/openai-go/v2/internal/apiform"
-	"github.com/openai/openai-go/v2/internal/apijson"
-	"github.com/openai/openai-go/v2/internal/apiquery"
-	"github.com/openai/openai-go/v2/internal/requestconfig"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/packages/pagination"
-	"github.com/openai/openai-go/v2/packages/param"
-	"github.com/openai/openai-go/v2/packages/respjson"
-	"github.com/openai/openai-go/v2/shared/constant"
+	"github.com/openai/openai-go/v3/internal/apiform"
+	"github.com/openai/openai-go/v3/internal/apijson"
+	"github.com/openai/openai-go/v3/internal/apiquery"
+	"github.com/openai/openai-go/v3/internal/requestconfig"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/packages/pagination"
+	"github.com/openai/openai-go/v3/packages/param"
+	"github.com/openai/openai-go/v3/packages/respjson"
+	"github.com/openai/openai-go/v3/shared/constant"
 )
 
 // ContainerFileService contains methods and other services that help with
@@ -53,11 +53,11 @@ func (r *ContainerFileService) New(ctx context.Context, containerID string, body
 	opts = slices.Concat(r.Options, opts)
 	if containerID == "" {
 		err = errors.New("missing required container_id parameter")
-		return
+		return nil, err
 	}
 	path := fmt.Sprintf("containers/%s/files", containerID)
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
-	return
+	return res, err
 }
 
 // Retrieve Container File
@@ -65,15 +65,15 @@ func (r *ContainerFileService) Get(ctx context.Context, containerID string, file
 	opts = slices.Concat(r.Options, opts)
 	if containerID == "" {
 		err = errors.New("missing required container_id parameter")
-		return
+		return nil, err
 	}
 	if fileID == "" {
 		err = errors.New("missing required file_id parameter")
-		return
+		return nil, err
 	}
 	path := fmt.Sprintf("containers/%s/files/%s", containerID, fileID)
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
-	return
+	return res, err
 }
 
 // List Container files
@@ -83,7 +83,7 @@ func (r *ContainerFileService) List(ctx context.Context, containerID string, que
 	opts = append([]option.RequestOption{option.WithResponseInto(&raw)}, opts...)
 	if containerID == "" {
 		err = errors.New("missing required container_id parameter")
-		return
+		return nil, err
 	}
 	path := fmt.Sprintf("containers/%s/files", containerID)
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
@@ -106,35 +106,35 @@ func (r *ContainerFileService) ListAutoPaging(ctx context.Context, containerID s
 // Delete Container File
 func (r *ContainerFileService) Delete(ctx context.Context, containerID string, fileID string, opts ...option.RequestOption) (err error) {
 	opts = slices.Concat(r.Options, opts)
-	opts = append([]option.RequestOption{option.WithHeader("Accept", "")}, opts...)
+	opts = append([]option.RequestOption{option.WithHeader("Accept", "*/*")}, opts...)
 	if containerID == "" {
 		err = errors.New("missing required container_id parameter")
-		return
+		return err
 	}
 	if fileID == "" {
 		err = errors.New("missing required file_id parameter")
-		return
+		return err
 	}
 	path := fmt.Sprintf("containers/%s/files/%s", containerID, fileID)
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
-	return
+	return err
 }
 
 type ContainerFileNewResponse struct {
 	// Unique identifier for the file.
-	ID string `json:"id,required"`
+	ID string `json:"id" api:"required"`
 	// Size of the file in bytes.
-	Bytes int64 `json:"bytes,required"`
+	Bytes int64 `json:"bytes" api:"required"`
 	// The container this file belongs to.
-	ContainerID string `json:"container_id,required"`
+	ContainerID string `json:"container_id" api:"required"`
 	// Unix timestamp (in seconds) when the file was created.
-	CreatedAt int64 `json:"created_at,required"`
+	CreatedAt int64 `json:"created_at" api:"required"`
 	// The type of this object (`container.file`).
-	Object constant.ContainerFile `json:"object,required"`
+	Object constant.ContainerFile `json:"object" default:"container.file"`
 	// Path of the file in the container.
-	Path string `json:"path,required"`
+	Path string `json:"path" api:"required"`
 	// Source of the file (e.g., `user`, `assistant`).
-	Source string `json:"source,required"`
+	Source string `json:"source" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field
@@ -157,19 +157,19 @@ func (r *ContainerFileNewResponse) UnmarshalJSON(data []byte) error {
 
 type ContainerFileGetResponse struct {
 	// Unique identifier for the file.
-	ID string `json:"id,required"`
+	ID string `json:"id" api:"required"`
 	// Size of the file in bytes.
-	Bytes int64 `json:"bytes,required"`
+	Bytes int64 `json:"bytes" api:"required"`
 	// The container this file belongs to.
-	ContainerID string `json:"container_id,required"`
+	ContainerID string `json:"container_id" api:"required"`
 	// Unix timestamp (in seconds) when the file was created.
-	CreatedAt int64 `json:"created_at,required"`
+	CreatedAt int64 `json:"created_at" api:"required"`
 	// The type of this object (`container.file`).
-	Object constant.ContainerFile `json:"object,required"`
+	Object constant.ContainerFile `json:"object" default:"container.file"`
 	// Path of the file in the container.
-	Path string `json:"path,required"`
+	Path string `json:"path" api:"required"`
 	// Source of the file (e.g., `user`, `assistant`).
-	Source string `json:"source,required"`
+	Source string `json:"source" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field
@@ -192,19 +192,19 @@ func (r *ContainerFileGetResponse) UnmarshalJSON(data []byte) error {
 
 type ContainerFileListResponse struct {
 	// Unique identifier for the file.
-	ID string `json:"id,required"`
+	ID string `json:"id" api:"required"`
 	// Size of the file in bytes.
-	Bytes int64 `json:"bytes,required"`
+	Bytes int64 `json:"bytes" api:"required"`
 	// The container this file belongs to.
-	ContainerID string `json:"container_id,required"`
+	ContainerID string `json:"container_id" api:"required"`
 	// Unix timestamp (in seconds) when the file was created.
-	CreatedAt int64 `json:"created_at,required"`
+	CreatedAt int64 `json:"created_at" api:"required"`
 	// The type of this object (`container.file`).
-	Object constant.ContainerFile `json:"object,required"`
+	Object constant.ContainerFile `json:"object" default:"container.file"`
 	// Path of the file in the container.
-	Path string `json:"path,required"`
+	Path string `json:"path" api:"required"`
 	// Source of the file (e.g., `user`, `assistant`).
-	Source string `json:"source,required"`
+	Source string `json:"source" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field

@@ -27,6 +27,8 @@ TEST_PATHS=(
 	vectorstorefile_test.go
 	vectorstorefilebatch_test.go
 	webhooks/webhook_test.go
+	betachatkitsession_test.go
+	betachatkitthread_test.go
 	betaassistant_test.go
 	betathread_test.go
 	betathreadrun_test.go
@@ -37,12 +39,19 @@ TEST_PATHS=(
 	uploadpart_test.go
 	responses/response_test.go
 	responses/inputitem_test.go
+	responses/inputtoken_test.go
 	realtime/clientsecret_test.go
+	realtime/call_test.go
 	conversations/conversation_test.go
 	conversations/item_test.go
 	container_test.go
 	containerfile_test.go
 	containerfilecontent_test.go
+	skill_test.go
+	skillcontent_test.go
+	skillversion_test.go
+	skillversioncontent_test.go
+	video_test.go
 	usage_test.go
 	paginationauto_test.go
 	paginationmanual_test.go

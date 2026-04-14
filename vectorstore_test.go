@@ -8,10 +8,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/shared"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/shared"
 )
 
 func TestVectorStoreNewWithOptionalParams(t *testing.T) {
@@ -30,6 +30,7 @@ func TestVectorStoreNewWithOptionalParams(t *testing.T) {
 		ChunkingStrategy: openai.FileChunkingStrategyParamUnion{
 			OfAuto: &openai.AutoFileChunkingStrategyParam{},
 		},
+		Description: openai.String("description"),
 		ExpiresAfter: openai.VectorStoreNewParamsExpiresAfter{
 			Days: 1,
 		},

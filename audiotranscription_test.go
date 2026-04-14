@@ -10,10 +10,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/shared/constant"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/shared/constant"
 )
 
 func TestAudioTranscriptionNewWithOptionalParams(t *testing.T) {
@@ -29,12 +29,14 @@ func TestAudioTranscriptionNewWithOptionalParams(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.Audio.Transcriptions.New(context.TODO(), openai.AudioTranscriptionNewParams{
-		File:  io.Reader(bytes.NewBuffer([]byte("some file contents"))),
-		Model: openai.AudioModelWhisper1,
+		File:  io.Reader(bytes.NewBuffer([]byte("Example data"))),
+		Model: openai.AudioModelGPT4oTranscribe,
 		ChunkingStrategy: openai.AudioTranscriptionNewParamsChunkingStrategyUnion{
 			OfAuto: constant.ValueOf[constant.Auto](),
 		},
 		Include:                []openai.TranscriptionInclude{openai.TranscriptionIncludeLogprobs},
+		KnownSpeakerNames:      []string{"string"},
+		KnownSpeakerReferences: []string{"string"},
 		Language:               openai.String("language"),
 		Prompt:                 openai.String("prompt"),
 		ResponseFormat:         openai.AudioResponseFormatJSON,

@@ -1,6 +1,6 @@
 package openai
 
-import "github.com/openai/openai-go/v2/shared/constant"
+import "github.com/openai/openai-go/v3/shared/constant"
 
 // Helper to accumulate chunks from a stream
 type ChatCompletionAccumulator struct {
@@ -126,6 +126,8 @@ func (cc *ChatCompletion) accumulateDelta(chunk ChatCompletionChunk) bool {
 
 		for j := range delta.Delta.ToolCalls {
 			deltaTool := &delta.Delta.ToolCalls[j]
+			// Clamp negative indices to 0 since the API may send -1 for single tool calls
+			toolIndex := clampToZero(deltaTool.Index)
 
 			choice.Message.ToolCalls = expandToFit(choice.Message.ToolCalls, boundIndex(deltaTool.Index))
 			tool := &choice.Message.ToolCalls[boundIndex(deltaTool.Index)]
@@ -147,6 +149,14 @@ func (cc *ChatCompletion) accumulateDelta(chunk ChatCompletionChunk) bool {
 	cc.Usage.CompletionTokens += chunk.Usage.CompletionTokens
 	cc.Usage.PromptTokens += chunk.Usage.PromptTokens
 	cc.Usage.TotalTokens += chunk.Usage.TotalTokens
+
+	cc.Usage.CompletionTokensDetails.AcceptedPredictionTokens += chunk.Usage.CompletionTokensDetails.AcceptedPredictionTokens
+	cc.Usage.CompletionTokensDetails.AudioTokens += chunk.Usage.CompletionTokensDetails.AudioTokens
+	cc.Usage.CompletionTokensDetails.ReasoningTokens += chunk.Usage.CompletionTokensDetails.ReasoningTokens
+	cc.Usage.CompletionTokensDetails.RejectedPredictionTokens += chunk.Usage.CompletionTokensDetails.RejectedPredictionTokens
+
+	cc.Usage.PromptTokensDetails.AudioTokens += chunk.Usage.PromptTokensDetails.AudioTokens
+	cc.Usage.PromptTokensDetails.CachedTokens += chunk.Usage.PromptTokensDetails.CachedTokens
 
 	cc.Model = chunk.Model
 	cc.Created = chunk.Created
@@ -178,7 +188,9 @@ func (prev *chatCompletionResponseState) update(chunk ChatCompletionChunk) (just
 		new.state = refusalResponseState
 	case delta.JSON.ToolCalls.Valid():
 		new.state = toolResponseState
-		new.index = int(delta.ToolCalls[0].Index)
+		if len(delta.ToolCalls) > 0 {
+			new.index = clampToZero(delta.ToolCalls[0].Index)
+		}
 	default:
 		new.state = finishedResponseState
 	}
@@ -189,6 +201,14 @@ func (prev *chatCompletionResponseState) update(chunk ChatCompletionChunk) (just
 	*prev = new
 
 	return
+}
+
+// clampToZero handles providers like AWS Bedrock that return tool call index -1.
+func clampToZero(index int64) int {
+	if index < 0 {
+		return 0
+	}
+	return int(index)
 }
 
 func expandToFit[T any](slice []T, index int) []T {

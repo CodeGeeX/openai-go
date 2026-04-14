@@ -8,11 +8,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/shared"
-	"github.com/openai/openai-go/v2/shared/constant"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/shared"
+	"github.com/openai/openai-go/v3/shared/constant"
 )
 
 func TestBetaAssistantNewWithOptionalParams(t *testing.T) {
@@ -28,14 +28,14 @@ func TestBetaAssistantNewWithOptionalParams(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.Beta.Assistants.New(context.TODO(), openai.BetaAssistantNewParams{
-		Model:        shared.ChatModelGPT5,
+		Model:        shared.ChatModelGPT4o,
 		Description:  openai.String("description"),
 		Instructions: openai.String("instructions"),
 		Metadata: shared.Metadata{
 			"foo": "string",
 		},
 		Name:            openai.String("name"),
-		ReasoningEffort: shared.ReasoningEffortMinimal,
+		ReasoningEffort: shared.ReasoningEffortNone,
 		ResponseFormat: openai.AssistantResponseFormatOptionUnionParam{
 			OfAuto: constant.ValueOf[constant.Auto](),
 		},
@@ -116,7 +116,7 @@ func TestBetaAssistantUpdateWithOptionalParams(t *testing.T) {
 			},
 			Model:           openai.BetaAssistantUpdateParamsModelGPT5,
 			Name:            openai.String("name"),
-			ReasoningEffort: shared.ReasoningEffortMinimal,
+			ReasoningEffort: shared.ReasoningEffortNone,
 			ResponseFormat: openai.AssistantResponseFormatOptionUnionParam{
 				OfAuto: constant.ValueOf[constant.Auto](),
 			},

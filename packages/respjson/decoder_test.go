@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/openai/openai-go/v2/internal/apijson"
-	rj "github.com/openai/openai-go/v2/packages/respjson"
+	"github.com/openai/openai-go/v3/internal/apijson"
+	rj "github.com/openai/openai-go/v3/packages/respjson"
 )
 
 type UnionOfStringIntOrObject struct {
@@ -31,7 +31,7 @@ func (r *UnionOfStringIntOrObject) UnmarshalJSON(data []byte) error {
 
 type SubFields struct {
 	OfBool bool   `json:",inline"`
-	Name   string `json:"name,required"`
+	Name   string `json:"name" api:"required"`
 	JSON   struct {
 		OfBool      rj.Field
 		Name        rj.Field

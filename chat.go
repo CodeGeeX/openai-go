@@ -3,7 +3,7 @@
 package openai
 
 import (
-	"github.com/openai/openai-go/v2/option"
+	"github.com/openai/openai-go/v3/option"
 )
 
 // ChatService contains methods and other services that help with interacting with
@@ -13,7 +13,9 @@ import (
 // automatically. You should not instantiate this service directly, and instead use
 // the [NewChatService] method instead.
 type ChatService struct {
-	Options     []option.RequestOption
+	Options []option.RequestOption
+	// Given a list of messages comprising a conversation, the model will return a
+	// response.
 	Completions ChatCompletionService
 }
 

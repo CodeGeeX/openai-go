@@ -8,10 +8,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/shared"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/shared"
 )
 
 func TestChatCompletionNewWithOptionalParams(t *testing.T) {
@@ -35,10 +35,12 @@ func TestChatCompletionNewWithOptionalParams(t *testing.T) {
 				Name: openai.String("name"),
 			},
 		}},
-		Model: shared.ChatModelGPT5,
+		Model: shared.ChatModelGPT5_4,
 		Audio: openai.ChatCompletionAudioParam{
 			Format: openai.ChatCompletionAudioParamFormatWAV,
-			Voice:  openai.ChatCompletionAudioParamVoiceAlloy,
+			Voice: openai.ChatCompletionAudioParamVoiceUnion{
+				OfString: openai.String("string"),
+			},
 		},
 		FrequencyPenalty: openai.Float(-2),
 		FunctionCall: openai.ChatCompletionNewParamsFunctionCallUnion{
@@ -68,9 +70,10 @@ func TestChatCompletionNewWithOptionalParams(t *testing.T) {
 				OfString: openai.String("string"),
 			},
 		},
-		PresencePenalty: openai.Float(-2),
-		PromptCacheKey:  openai.String("prompt-cache-key-1234"),
-		ReasoningEffort: shared.ReasoningEffortMinimal,
+		PresencePenalty:      openai.Float(-2),
+		PromptCacheKey:       openai.String("prompt-cache-key-1234"),
+		PromptCacheRetention: openai.ChatCompletionNewParamsPromptCacheRetentionInMemory,
+		ReasoningEffort:      shared.ReasoningEffortNone,
 		ResponseFormat: openai.ChatCompletionNewParamsResponseFormatUnion{
 			OfText: &shared.ResponseFormatTextParam{},
 		},

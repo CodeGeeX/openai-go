@@ -10,9 +10,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
 )
 
 func TestContainerFileNewWithOptionalParams(t *testing.T) {
@@ -31,7 +31,7 @@ func TestContainerFileNewWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"container_id",
 		openai.ContainerFileNewParams{
-			File:   io.Reader(bytes.NewBuffer([]byte("some file contents"))),
+			File:   io.Reader(bytes.NewBuffer([]byte("Example data"))),
 			FileID: openai.String("file_id"),
 		},
 	)

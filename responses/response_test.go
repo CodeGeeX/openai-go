@@ -8,11 +8,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/responses"
-	"github.com/openai/openai-go/v2/shared"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
+	"github.com/openai/openai-go/v3/shared"
 )
 
 func TestResponseNewWithOptionalParams(t *testing.T) {
@@ -29,10 +29,14 @@ func TestResponseNewWithOptionalParams(t *testing.T) {
 	)
 	_, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{
 		Background: openai.Bool(true),
+		ContextManagement: []responses.ResponseNewParamsContextManagement{{
+			Type:             "type",
+			CompactThreshold: openai.Int(1000),
+		}},
 		Conversation: responses.ResponseNewParamsConversationUnion{
 			OfString: openai.String("string"),
 		},
-		Include: []responses.ResponseIncludable{responses.ResponseIncludableCodeInterpreterCallOutputs},
+		Include: []responses.ResponseIncludable{responses.ResponseIncludableFileSearchCallResults},
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("string"),
 		},
@@ -42,7 +46,7 @@ func TestResponseNewWithOptionalParams(t *testing.T) {
 		Metadata: shared.Metadata{
 			"foo": "string",
 		},
-		Model:              shared.ResponsesModel("gpt-4o"),
+		Model:              shared.ResponsesModel("gpt-5.1"),
 		ParallelToolCalls:  openai.Bool(true),
 		PreviousResponseID: openai.String("previous_response_id"),
 		Prompt: responses.ResponsePromptParam{
@@ -54,9 +58,10 @@ func TestResponseNewWithOptionalParams(t *testing.T) {
 			},
 			Version: openai.String("version"),
 		},
-		PromptCacheKey: openai.String("prompt-cache-key-1234"),
+		PromptCacheKey:       openai.String("prompt-cache-key-1234"),
+		PromptCacheRetention: responses.ResponseNewParamsPromptCacheRetentionInMemory,
 		Reasoning: shared.ReasoningParam{
-			Effort:          shared.ReasoningEffortMinimal,
+			Effort:          shared.ReasoningEffortNone,
 			GenerateSummary: shared.ReasoningGenerateSummaryAuto,
 			Summary:         shared.ReasoningSummaryAuto,
 		},
@@ -82,8 +87,9 @@ func TestResponseNewWithOptionalParams(t *testing.T) {
 				Parameters: map[string]any{
 					"foo": "bar",
 				},
-				Strict:      openai.Bool(true),
-				Description: openai.String("description"),
+				Strict:       openai.Bool(true),
+				DeferLoading: openai.Bool(true),
+				Description:  openai.String("description"),
 			},
 		}},
 		TopLogprobs: openai.Int(0),
@@ -116,7 +122,7 @@ func TestResponseGetWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"resp_677efb5139a88190b512bc3fef8e535d",
 		responses.ResponseGetParams{
-			Include:            []responses.ResponseIncludable{responses.ResponseIncludableCodeInterpreterCallOutputs},
+			Include:            []responses.ResponseIncludable{responses.ResponseIncludableFileSearchCallResults},
 			IncludeObfuscation: openai.Bool(true),
 			StartingAfter:      openai.Int(0),
 		},
@@ -165,6 +171,36 @@ func TestResponseCancel(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.Responses.Cancel(context.TODO(), "resp_677efb5139a88190b512bc3fef8e535d")
+	if err != nil {
+		var apierr *openai.Error
+		if errors.As(err, &apierr) {
+			t.Log(string(apierr.DumpRequest(true)))
+		}
+		t.Fatalf("err should be nil: %s", err.Error())
+	}
+}
+
+func TestResponseCompactWithOptionalParams(t *testing.T) {
+	baseURL := "http://localhost:4010"
+	if envURL, ok := os.LookupEnv("TEST_API_BASE_URL"); ok {
+		baseURL = envURL
+	}
+	if !testutil.CheckTestServer(t, baseURL) {
+		return
+	}
+	client := openai.NewClient(
+		option.WithBaseURL(baseURL),
+		option.WithAPIKey("My API Key"),
+	)
+	_, err := client.Responses.Compact(context.TODO(), responses.ResponseCompactParams{
+		Model: responses.ResponseCompactParamsModelGPT5_4,
+		Input: responses.ResponseCompactParamsInputUnion{
+			OfString: openai.String("string"),
+		},
+		Instructions:       openai.String("instructions"),
+		PreviousResponseID: openai.String("resp_123"),
+		PromptCacheKey:     openai.String("prompt_cache_key"),
+	})
 	if err != nil {
 		var apierr *openai.Error
 		if errors.As(err, &apierr) {

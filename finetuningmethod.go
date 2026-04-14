@@ -5,11 +5,11 @@ package openai
 import (
 	"encoding/json"
 
-	"github.com/openai/openai-go/v2/internal/apijson"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/packages/param"
-	"github.com/openai/openai-go/v2/packages/respjson"
-	"github.com/openai/openai-go/v2/shared/constant"
+	"github.com/openai/openai-go/v3/internal/apijson"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/packages/param"
+	"github.com/openai/openai-go/v3/packages/respjson"
+	"github.com/openai/openai-go/v3/shared/constant"
 )
 
 // FineTuningMethodService contains methods and other services that help with
@@ -866,7 +866,7 @@ func (u *ReinforcementHyperparametersNEpochsUnion) asAny() any {
 // Configuration for the reinforcement fine-tuning method.
 type ReinforcementMethod struct {
 	// The grader used for the fine-tuning job.
-	Grader ReinforcementMethodGraderUnion `json:"grader,required"`
+	Grader ReinforcementMethodGraderUnion `json:"grader" api:"required"`
 	// The hyperparameters used for the reinforcement fine-tuning job.
 	Hyperparameters ReinforcementHyperparametersResp `json:"hyperparameters"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -1003,7 +1003,7 @@ func (r *ReinforcementMethodGraderUnionInput) UnmarshalJSON(data []byte) error {
 // The property Grader is required.
 type ReinforcementMethodParam struct {
 	// The grader used for the fine-tuning job.
-	Grader ReinforcementMethodGraderUnionParam `json:"grader,omitzero,required"`
+	Grader ReinforcementMethodGraderUnionParam `json:"grader,omitzero" api:"required"`
 	// The hyperparameters used for the reinforcement fine-tuning job.
 	Hyperparameters ReinforcementHyperparameters `json:"hyperparameters,omitzero"`
 	paramObj

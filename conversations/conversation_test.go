@@ -8,12 +8,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/conversations"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/responses"
-	"github.com/openai/openai-go/v2/shared"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/conversations"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
+	"github.com/openai/openai-go/v3/shared"
 )
 
 func TestConversationNewWithOptionalParams(t *testing.T) {
@@ -34,8 +34,9 @@ func TestConversationNewWithOptionalParams(t *testing.T) {
 				Content: responses.EasyInputMessageContentUnionParam{
 					OfString: openai.String("string"),
 				},
-				Role: responses.EasyInputMessageRoleUser,
-				Type: responses.EasyInputMessageTypeMessage,
+				Role:  responses.EasyInputMessageRoleUser,
+				Phase: responses.EasyInputMessagePhaseCommentary,
+				Type:  responses.EasyInputMessageTypeMessage,
 			},
 		}},
 		Metadata: shared.Metadata{

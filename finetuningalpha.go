@@ -3,7 +3,7 @@
 package openai
 
 import (
-	"github.com/openai/openai-go/v2/option"
+	"github.com/openai/openai-go/v3/option"
 )
 
 // FineTuningAlphaService contains methods and other services that help with
@@ -14,6 +14,7 @@ import (
 // the [NewFineTuningAlphaService] method instead.
 type FineTuningAlphaService struct {
 	Options []option.RequestOption
+	// Manage fine-tuning jobs to tailor a model to your specific training data.
 	Graders FineTuningAlphaGraderService
 }
 

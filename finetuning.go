@@ -3,7 +3,7 @@
 package openai
 
 import (
-	"github.com/openai/openai-go/v2/option"
+	"github.com/openai/openai-go/v3/option"
 )
 
 // FineTuningService contains methods and other services that help with interacting
@@ -13,8 +13,9 @@ import (
 // automatically. You should not instantiate this service directly, and instead use
 // the [NewFineTuningService] method instead.
 type FineTuningService struct {
-	Options     []option.RequestOption
-	Methods     FineTuningMethodService
+	Options []option.RequestOption
+	Methods FineTuningMethodService
+	// Manage fine-tuning jobs to tailor a model to your specific training data.
 	Jobs        FineTuningJobService
 	Checkpoints FineTuningCheckpointService
 	Alpha       FineTuningAlphaService

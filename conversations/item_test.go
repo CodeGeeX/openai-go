@@ -8,11 +8,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/conversations"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/responses"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/conversations"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
 )
 
 func TestItemNewWithOptionalParams(t *testing.T) {
@@ -36,11 +36,12 @@ func TestItemNewWithOptionalParams(t *testing.T) {
 					Content: responses.EasyInputMessageContentUnionParam{
 						OfString: openai.String("string"),
 					},
-					Role: responses.EasyInputMessageRoleUser,
-					Type: responses.EasyInputMessageTypeMessage,
+					Role:  responses.EasyInputMessageRoleUser,
+					Phase: responses.EasyInputMessagePhaseCommentary,
+					Type:  responses.EasyInputMessageTypeMessage,
 				},
 			}},
-			Include: []responses.ResponseIncludable{responses.ResponseIncludableCodeInterpreterCallOutputs},
+			Include: []responses.ResponseIncludable{responses.ResponseIncludableFileSearchCallResults},
 		},
 	)
 	if err != nil {
@@ -69,7 +70,7 @@ func TestItemGetWithOptionalParams(t *testing.T) {
 		"conv_123",
 		"msg_abc",
 		conversations.ItemGetParams{
-			Include: []responses.ResponseIncludable{responses.ResponseIncludableCodeInterpreterCallOutputs},
+			Include: []responses.ResponseIncludable{responses.ResponseIncludableFileSearchCallResults},
 		},
 	)
 	if err != nil {
@@ -98,7 +99,7 @@ func TestItemListWithOptionalParams(t *testing.T) {
 		"conv_123",
 		conversations.ItemListParams{
 			After:   openai.String("after"),
-			Include: []responses.ResponseIncludable{responses.ResponseIncludableCodeInterpreterCallOutputs},
+			Include: []responses.ResponseIncludable{responses.ResponseIncludableFileSearchCallResults},
 			Limit:   openai.Int(0),
 			Order:   conversations.ItemListParamsOrderAsc,
 		},

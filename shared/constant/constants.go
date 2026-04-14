@@ -3,7 +3,7 @@
 package constant
 
 import (
-	shimjson "github.com/openai/openai-go/v2/internal/encoding/json"
+	shimjson "github.com/openai/openai-go/v3/internal/encoding/json"
 )
 
 type Constant[T any] interface {
@@ -18,11 +18,18 @@ func ValueOf[T Constant[T]]() T {
 	return t.Default()
 }
 
+type Active string                                           // Always "active"
 type AllowedTools string                                     // Always "allowed_tools"
+type Allowlist string                                        // Always "allowlist"
+type ApplicationZip string                                   // Always "application/zip"
+type ApplyPatch string                                       // Always "apply_patch"
+type ApplyPatchCall string                                   // Always "apply_patch_call"
+type ApplyPatchCallOutput string                             // Always "apply_patch_call_output"
 type Approximate string                                      // Always "approximate"
 type Assistant string                                        // Always "assistant"
 type AssistantDeleted string                                 // Always "assistant.deleted"
 type Auto string                                             // Always "auto"
+type Base64 string                                           // Always "base64"
 type Batch string                                            // Always "batch"
 type BatchCancelled string                                   // Always "batch.cancelled"
 type BatchCompleted string                                   // Always "batch.completed"
@@ -31,14 +38,29 @@ type BatchFailed string                                      // Always "batch.fa
 type ChatCompletion string                                   // Always "chat.completion"
 type ChatCompletionChunk string                              // Always "chat.completion.chunk"
 type ChatCompletionDeleted string                            // Always "chat.completion.deleted"
+type ChatKitAssistantMessage string                          // Always "chatkit.assistant_message"
+type ChatKitClientToolCall string                            // Always "chatkit.client_tool_call"
+type ChatKitSession string                                   // Always "chatkit.session"
+type ChatKitTask string                                      // Always "chatkit.task"
+type ChatKitTaskGroup string                                 // Always "chatkit.task_group"
+type ChatKitThread string                                    // Always "chatkit.thread"
+type ChatKitThreadItem string                                // Always "chatkit.thread_item"
+type ChatKitThreadDeleted string                             // Always "chatkit.thread.deleted"
+type ChatKitUserMessage string                               // Always "chatkit.user_message"
+type ChatKitWidget string                                    // Always "chatkit.widget"
 type CheckpointPermission string                             // Always "checkpoint.permission"
 type Click string                                            // Always "click"
+type Closed string                                           // Always "closed"
 type CodeInterpreter string                                  // Always "code_interpreter"
 type CodeInterpreterCall string                              // Always "code_interpreter_call"
+type Compaction string                                       // Always "compaction"
+type Computer string                                         // Always "computer"
 type ComputerCallOutput string                               // Always "computer_call_output"
 type ComputerScreenshot string                               // Always "computer_screenshot"
 type ComputerUsePreview string                               // Always "computer_use_preview"
+type ContainerAuto string                                    // Always "container_auto"
 type ContainerFileCitation string                            // Always "container_file_citation"
+type ContainerReference string                               // Always "container_reference"
 type ContainerFile string                                    // Always "container.file"
 type Content string                                          // Always "content"
 type Conversation string                                     // Always "conversation"
@@ -58,11 +80,14 @@ type ConversationItemRetrieve string                         // Always "conversa
 type ConversationItemRetrieved string                        // Always "conversation.item.retrieved"
 type ConversationItemTruncate string                         // Always "conversation.item.truncate"
 type ConversationItemTruncated string                        // Always "conversation.item.truncated"
+type CreateFile string                                       // Always "create_file"
 type CreatedAt string                                        // Always "created_at"
 type Custom string                                           // Always "custom"
 type CustomToolCall string                                   // Always "custom_tool_call"
 type CustomToolCallOutput string                             // Always "custom_tool_call_output"
+type DeleteFile string                                       // Always "delete_file"
 type Developer string                                        // Always "developer"
+type Disabled string                                         // Always "disabled"
 type DoubleClick string                                      // Always "double_click"
 type Drag string                                             // Always "drag"
 type Duration string                                         // Always "duration"
@@ -72,12 +97,13 @@ type EvalRunCanceled string                                  // Always "eval.run
 type EvalRunFailed string                                    // Always "eval.run.failed"
 type EvalRunSucceeded string                                 // Always "eval.run.succeeded"
 type Exec string                                             // Always "exec"
+type Exit string                                             // Always "exit"
 type File string                                             // Always "file"
 type FileCitation string                                     // Always "file_citation"
 type FilePath string                                         // Always "file_path"
 type FileSearch string                                       // Always "file_search"
 type FileSearchCall string                                   // Always "file_search_call"
-type Find string                                             // Always "find"
+type FindInPage string                                       // Always "find_in_page"
 type FineTuningJob string                                    // Always "fine_tuning.job"
 type FineTuningJobCancelled string                           // Always "fine_tuning.job.cancelled"
 type FineTuningJobCheckpoint string                          // Always "fine_tuning.job.checkpoint"
@@ -99,12 +125,14 @@ type ImageGenerationCompleted string                         // Always "image_ge
 type ImageGenerationPartialImage string                      // Always "image_generation.partial_image"
 type ImageURL string                                         // Always "image_url"
 type Inf string                                              // Always "inf"
+type Inline string                                           // Always "inline"
 type InputAudio string                                       // Always "input_audio"
 type InputAudioBufferAppend string                           // Always "input_audio_buffer.append"
 type InputAudioBufferClear string                            // Always "input_audio_buffer.clear"
 type InputAudioBufferCleared string                          // Always "input_audio_buffer.cleared"
 type InputAudioBufferCommit string                           // Always "input_audio_buffer.commit"
 type InputAudioBufferCommitted string                        // Always "input_audio_buffer.committed"
+type InputAudioBufferDtmfEventReceived string                // Always "input_audio_buffer.dtmf_event_received"
 type InputAudioBufferSpeechStarted string                    // Always "input_audio_buffer.speech_started"
 type InputAudioBufferSpeechStopped string                    // Always "input_audio_buffer.speech_stopped"
 type InputAudioBufferTimeoutTriggered string                 // Always "input_audio_buffer.timeout_triggered"
@@ -117,9 +145,11 @@ type Keypress string                                         // Always "keypress
 type LabelModel string                                       // Always "label_model"
 type LastActiveAt string                                     // Always "last_active_at"
 type List string                                             // Always "list"
+type Local string                                            // Always "local"
 type LocalShell string                                       // Always "local_shell"
 type LocalShellCall string                                   // Always "local_shell_call"
 type LocalShellCallOutput string                             // Always "local_shell_call_output"
+type Locked string                                           // Always "locked"
 type Logs string                                             // Always "logs"
 type Mcp string                                              // Always "mcp"
 type McpApprovalRequest string                               // Always "mcp_approval_request"
@@ -134,6 +164,7 @@ type MessageCreation string                                  // Always "message_
 type Model string                                            // Always "model"
 type Move string                                             // Always "move"
 type Multi string                                            // Always "multi"
+type Namespace string                                        // Always "namespace"
 type OpenPage string                                         // Always "open_page"
 type Other string                                            // Always "other"
 type OutputAudio string                                      // Always "output_audio"
@@ -144,6 +175,7 @@ type OutputAudioBufferStopped string                         // Always "output_a
 type OutputText string                                       // Always "output_text"
 type ProtocolError string                                    // Always "protocol_error"
 type Python string                                           // Always "python"
+type QuotedText string                                       // Always "quoted_text"
 type RateLimitsUpdated string                                // Always "rate_limits.updated"
 type Realtime string                                         // Always "realtime"
 type RealtimeCallIncoming string                             // Always "realtime.call.incoming"
@@ -162,6 +194,7 @@ type ResponseCodeInterpreterCallCodeDone string              // Always "response
 type ResponseCodeInterpreterCallCompleted string             // Always "response.code_interpreter_call.completed"
 type ResponseCodeInterpreterCallInProgress string            // Always "response.code_interpreter_call.in_progress"
 type ResponseCodeInterpreterCallInterpreting string          // Always "response.code_interpreter_call.interpreting"
+type ResponseCompaction string                               // Always "response.compaction"
 type ResponseCompleted string                                // Always "response.completed"
 type ResponseContentPartAdded string                         // Always "response.content_part.added"
 type ResponseContentPartDone string                          // Always "response.content_part.done"
@@ -182,6 +215,7 @@ type ResponseImageGenerationCallInProgress string            // Always "response
 type ResponseImageGenerationCallPartialImage string          // Always "response.image_generation_call.partial_image"
 type ResponseInProgress string                               // Always "response.in_progress"
 type ResponseIncomplete string                               // Always "response.incomplete"
+type ResponseInputTokens string                              // Always "response.input_tokens"
 type ResponseMcpCallArgumentsDelta string                    // Always "response.mcp_call_arguments.delta"
 type ResponseMcpCallArgumentsDone string                     // Always "response.mcp_call_arguments.done"
 type ResponseMcpCallCompleted string                         // Always "response.mcp_call.completed"
@@ -221,6 +255,14 @@ type ServerVad string                                        // Always "server_v
 type SessionCreated string                                   // Always "session.created"
 type SessionUpdate string                                    // Always "session.update"
 type SessionUpdated string                                   // Always "session.updated"
+type Shell string                                            // Always "shell"
+type ShellCall string                                        // Always "shell_call"
+type ShellCallOutput string                                  // Always "shell_call_output"
+type Skill string                                            // Always "skill"
+type SkillReference string                                   // Always "skill_reference"
+type SkillDeleted string                                     // Always "skill.deleted"
+type SkillVersion string                                     // Always "skill.version"
+type SkillVersionDeleted string                              // Always "skill.version.deleted"
 type Static string                                           // Always "static"
 type StringCheck string                                      // Always "string_check"
 type SubmitToolOutputs string                                // Always "submit_tool_outputs"
@@ -258,16 +300,23 @@ type ThreadRunStepDelta string                               // Always "thread.r
 type ThreadRunStepExpired string                             // Always "thread.run.step.expired"
 type ThreadRunStepFailed string                              // Always "thread.run.step.failed"
 type ThreadRunStepInProgress string                          // Always "thread.run.step.in_progress"
+type Timeout string                                          // Always "timeout"
 type Tokens string                                           // Always "tokens"
 type Tool string                                             // Always "tool"
 type ToolCalls string                                        // Always "tool_calls"
 type ToolExecutionError string                               // Always "tool_execution_error"
+type ToolSearch string                                       // Always "tool_search"
+type ToolSearchCall string                                   // Always "tool_search_call"
+type ToolSearchOutput string                                 // Always "tool_search_output"
+type Transcribe string                                       // Always "transcribe"
 type TranscriptTextDelta string                              // Always "transcript.text.delta"
 type TranscriptTextDone string                               // Always "transcript.text.done"
+type TranscriptTextSegment string                            // Always "transcript.text.segment"
 type Transcription string                                    // Always "transcription"
 type TranscriptionSessionUpdate string                       // Always "transcription_session.update"
 type TranscriptionSessionUpdated string                      // Always "transcription_session.updated"
 type Type string                                             // Always "type"
+type UpdateFile string                                       // Always "update_file"
 type Upload string                                           // Always "upload"
 type UploadPart string                                       // Always "upload.part"
 type URL string                                              // Always "url"
@@ -280,31 +329,57 @@ type VectorStoreFileContentPage string                       // Always "vector_s
 type VectorStoreFileDeleted string                           // Always "vector_store.file.deleted"
 type VectorStoreFilesBatch string                            // Always "vector_store.files_batch"
 type VectorStoreSearchResultsPage string                     // Always "vector_store.search_results.page"
+type Video string                                            // Always "video"
+type VideoDeleted string                                     // Always "video.deleted"
 type Wait string                                             // Always "wait"
 type Wandb string                                            // Always "wandb"
 type WebSearchCall string                                    // Always "web_search_call"
 
-func (c AllowedTools) Default() AllowedTools                     { return "allowed_tools" }
-func (c Approximate) Default() Approximate                       { return "approximate" }
-func (c Assistant) Default() Assistant                           { return "assistant" }
-func (c AssistantDeleted) Default() AssistantDeleted             { return "assistant.deleted" }
-func (c Auto) Default() Auto                                     { return "auto" }
-func (c Batch) Default() Batch                                   { return "batch" }
-func (c BatchCancelled) Default() BatchCancelled                 { return "batch.cancelled" }
-func (c BatchCompleted) Default() BatchCompleted                 { return "batch.completed" }
-func (c BatchExpired) Default() BatchExpired                     { return "batch.expired" }
-func (c BatchFailed) Default() BatchFailed                       { return "batch.failed" }
-func (c ChatCompletion) Default() ChatCompletion                 { return "chat.completion" }
-func (c ChatCompletionChunk) Default() ChatCompletionChunk       { return "chat.completion.chunk" }
-func (c ChatCompletionDeleted) Default() ChatCompletionDeleted   { return "chat.completion.deleted" }
+func (c Active) Default() Active                               { return "active" }
+func (c AllowedTools) Default() AllowedTools                   { return "allowed_tools" }
+func (c Allowlist) Default() Allowlist                         { return "allowlist" }
+func (c ApplicationZip) Default() ApplicationZip               { return "application/zip" }
+func (c ApplyPatch) Default() ApplyPatch                       { return "apply_patch" }
+func (c ApplyPatchCall) Default() ApplyPatchCall               { return "apply_patch_call" }
+func (c ApplyPatchCallOutput) Default() ApplyPatchCallOutput   { return "apply_patch_call_output" }
+func (c Approximate) Default() Approximate                     { return "approximate" }
+func (c Assistant) Default() Assistant                         { return "assistant" }
+func (c AssistantDeleted) Default() AssistantDeleted           { return "assistant.deleted" }
+func (c Auto) Default() Auto                                   { return "auto" }
+func (c Base64) Default() Base64                               { return "base64" }
+func (c Batch) Default() Batch                                 { return "batch" }
+func (c BatchCancelled) Default() BatchCancelled               { return "batch.cancelled" }
+func (c BatchCompleted) Default() BatchCompleted               { return "batch.completed" }
+func (c BatchExpired) Default() BatchExpired                   { return "batch.expired" }
+func (c BatchFailed) Default() BatchFailed                     { return "batch.failed" }
+func (c ChatCompletion) Default() ChatCompletion               { return "chat.completion" }
+func (c ChatCompletionChunk) Default() ChatCompletionChunk     { return "chat.completion.chunk" }
+func (c ChatCompletionDeleted) Default() ChatCompletionDeleted { return "chat.completion.deleted" }
+func (c ChatKitAssistantMessage) Default() ChatKitAssistantMessage {
+	return "chatkit.assistant_message"
+}
+func (c ChatKitClientToolCall) Default() ChatKitClientToolCall   { return "chatkit.client_tool_call" }
+func (c ChatKitSession) Default() ChatKitSession                 { return "chatkit.session" }
+func (c ChatKitTask) Default() ChatKitTask                       { return "chatkit.task" }
+func (c ChatKitTaskGroup) Default() ChatKitTaskGroup             { return "chatkit.task_group" }
+func (c ChatKitThread) Default() ChatKitThread                   { return "chatkit.thread" }
+func (c ChatKitThreadItem) Default() ChatKitThreadItem           { return "chatkit.thread_item" }
+func (c ChatKitThreadDeleted) Default() ChatKitThreadDeleted     { return "chatkit.thread.deleted" }
+func (c ChatKitUserMessage) Default() ChatKitUserMessage         { return "chatkit.user_message" }
+func (c ChatKitWidget) Default() ChatKitWidget                   { return "chatkit.widget" }
 func (c CheckpointPermission) Default() CheckpointPermission     { return "checkpoint.permission" }
 func (c Click) Default() Click                                   { return "click" }
+func (c Closed) Default() Closed                                 { return "closed" }
 func (c CodeInterpreter) Default() CodeInterpreter               { return "code_interpreter" }
 func (c CodeInterpreterCall) Default() CodeInterpreterCall       { return "code_interpreter_call" }
+func (c Compaction) Default() Compaction                         { return "compaction" }
+func (c Computer) Default() Computer                             { return "computer" }
 func (c ComputerCallOutput) Default() ComputerCallOutput         { return "computer_call_output" }
 func (c ComputerScreenshot) Default() ComputerScreenshot         { return "computer_screenshot" }
 func (c ComputerUsePreview) Default() ComputerUsePreview         { return "computer_use_preview" }
+func (c ContainerAuto) Default() ContainerAuto                   { return "container_auto" }
 func (c ContainerFileCitation) Default() ContainerFileCitation   { return "container_file_citation" }
+func (c ContainerReference) Default() ContainerReference         { return "container_reference" }
 func (c ContainerFile) Default() ContainerFile                   { return "container.file" }
 func (c Content) Default() Content                               { return "content" }
 func (c Conversation) Default() Conversation                     { return "conversation" }
@@ -344,11 +419,14 @@ func (c ConversationItemTruncate) Default() ConversationItemTruncate {
 func (c ConversationItemTruncated) Default() ConversationItemTruncated {
 	return "conversation.item.truncated"
 }
+func (c CreateFile) Default() CreateFile                         { return "create_file" }
 func (c CreatedAt) Default() CreatedAt                           { return "created_at" }
 func (c Custom) Default() Custom                                 { return "custom" }
 func (c CustomToolCall) Default() CustomToolCall                 { return "custom_tool_call" }
 func (c CustomToolCallOutput) Default() CustomToolCallOutput     { return "custom_tool_call_output" }
+func (c DeleteFile) Default() DeleteFile                         { return "delete_file" }
 func (c Developer) Default() Developer                           { return "developer" }
+func (c Disabled) Default() Disabled                             { return "disabled" }
 func (c DoubleClick) Default() DoubleClick                       { return "double_click" }
 func (c Drag) Default() Drag                                     { return "drag" }
 func (c Duration) Default() Duration                             { return "duration" }
@@ -358,12 +436,13 @@ func (c EvalRunCanceled) Default() EvalRunCanceled               { return "eval.
 func (c EvalRunFailed) Default() EvalRunFailed                   { return "eval.run.failed" }
 func (c EvalRunSucceeded) Default() EvalRunSucceeded             { return "eval.run.succeeded" }
 func (c Exec) Default() Exec                                     { return "exec" }
+func (c Exit) Default() Exit                                     { return "exit" }
 func (c File) Default() File                                     { return "file" }
 func (c FileCitation) Default() FileCitation                     { return "file_citation" }
 func (c FilePath) Default() FilePath                             { return "file_path" }
 func (c FileSearch) Default() FileSearch                         { return "file_search" }
 func (c FileSearchCall) Default() FileSearchCall                 { return "file_search_call" }
-func (c Find) Default() Find                                     { return "find" }
+func (c FindInPage) Default() FindInPage                         { return "find_in_page" }
 func (c FineTuningJob) Default() FineTuningJob                   { return "fine_tuning.job" }
 func (c FineTuningJobCancelled) Default() FineTuningJobCancelled { return "fine_tuning.job.cancelled" }
 func (c FineTuningJobCheckpoint) Default() FineTuningJobCheckpoint {
@@ -391,6 +470,7 @@ func (c ImageGenerationPartialImage) Default() ImageGenerationPartialImage {
 }
 func (c ImageURL) Default() ImageURL                             { return "image_url" }
 func (c Inf) Default() Inf                                       { return "inf" }
+func (c Inline) Default() Inline                                 { return "inline" }
 func (c InputAudio) Default() InputAudio                         { return "input_audio" }
 func (c InputAudioBufferAppend) Default() InputAudioBufferAppend { return "input_audio_buffer.append" }
 func (c InputAudioBufferClear) Default() InputAudioBufferClear   { return "input_audio_buffer.clear" }
@@ -400,6 +480,9 @@ func (c InputAudioBufferCleared) Default() InputAudioBufferCleared {
 func (c InputAudioBufferCommit) Default() InputAudioBufferCommit { return "input_audio_buffer.commit" }
 func (c InputAudioBufferCommitted) Default() InputAudioBufferCommitted {
 	return "input_audio_buffer.committed"
+}
+func (c InputAudioBufferDtmfEventReceived) Default() InputAudioBufferDtmfEventReceived {
+	return "input_audio_buffer.dtmf_event_received"
 }
 func (c InputAudioBufferSpeechStarted) Default() InputAudioBufferSpeechStarted {
 	return "input_audio_buffer.speech_started"
@@ -419,9 +502,11 @@ func (c Keypress) Default() Keypress                             { return "keypr
 func (c LabelModel) Default() LabelModel                         { return "label_model" }
 func (c LastActiveAt) Default() LastActiveAt                     { return "last_active_at" }
 func (c List) Default() List                                     { return "list" }
+func (c Local) Default() Local                                   { return "local" }
 func (c LocalShell) Default() LocalShell                         { return "local_shell" }
 func (c LocalShellCall) Default() LocalShellCall                 { return "local_shell_call" }
 func (c LocalShellCallOutput) Default() LocalShellCallOutput     { return "local_shell_call_output" }
+func (c Locked) Default() Locked                                 { return "locked" }
 func (c Logs) Default() Logs                                     { return "logs" }
 func (c Mcp) Default() Mcp                                       { return "mcp" }
 func (c McpApprovalRequest) Default() McpApprovalRequest         { return "mcp_approval_request" }
@@ -436,6 +521,7 @@ func (c MessageCreation) Default() MessageCreation               { return "messa
 func (c Model) Default() Model                                   { return "model" }
 func (c Move) Default() Move                                     { return "move" }
 func (c Multi) Default() Multi                                   { return "multi" }
+func (c Namespace) Default() Namespace                           { return "namespace" }
 func (c OpenPage) Default() OpenPage                             { return "open_page" }
 func (c Other) Default() Other                                   { return "other" }
 func (c OutputAudio) Default() OutputAudio                       { return "output_audio" }
@@ -452,6 +538,7 @@ func (c OutputAudioBufferStopped) Default() OutputAudioBufferStopped {
 func (c OutputText) Default() OutputText                     { return "output_text" }
 func (c ProtocolError) Default() ProtocolError               { return "protocol_error" }
 func (c Python) Default() Python                             { return "python" }
+func (c QuotedText) Default() QuotedText                     { return "quoted_text" }
 func (c RateLimitsUpdated) Default() RateLimitsUpdated       { return "rate_limits.updated" }
 func (c Realtime) Default() Realtime                         { return "realtime" }
 func (c RealtimeCallIncoming) Default() RealtimeCallIncoming { return "realtime.call.incoming" }
@@ -484,7 +571,8 @@ func (c ResponseCodeInterpreterCallInProgress) Default() ResponseCodeInterpreter
 func (c ResponseCodeInterpreterCallInterpreting) Default() ResponseCodeInterpreterCallInterpreting {
 	return "response.code_interpreter_call.interpreting"
 }
-func (c ResponseCompleted) Default() ResponseCompleted { return "response.completed" }
+func (c ResponseCompaction) Default() ResponseCompaction { return "response.compaction" }
+func (c ResponseCompleted) Default() ResponseCompleted   { return "response.completed" }
 func (c ResponseContentPartAdded) Default() ResponseContentPartAdded {
 	return "response.content_part.added"
 }
@@ -528,8 +616,9 @@ func (c ResponseImageGenerationCallInProgress) Default() ResponseImageGeneration
 func (c ResponseImageGenerationCallPartialImage) Default() ResponseImageGenerationCallPartialImage {
 	return "response.image_generation_call.partial_image"
 }
-func (c ResponseInProgress) Default() ResponseInProgress { return "response.in_progress" }
-func (c ResponseIncomplete) Default() ResponseIncomplete { return "response.incomplete" }
+func (c ResponseInProgress) Default() ResponseInProgress   { return "response.in_progress" }
+func (c ResponseIncomplete) Default() ResponseIncomplete   { return "response.incomplete" }
+func (c ResponseInputTokens) Default() ResponseInputTokens { return "response.input_tokens" }
 func (c ResponseMcpCallArgumentsDelta) Default() ResponseMcpCallArgumentsDelta {
 	return "response.mcp_call_arguments.delta"
 }
@@ -615,6 +704,14 @@ func (c ServerVad) Default() ServerVad                           { return "serve
 func (c SessionCreated) Default() SessionCreated                 { return "session.created" }
 func (c SessionUpdate) Default() SessionUpdate                   { return "session.update" }
 func (c SessionUpdated) Default() SessionUpdated                 { return "session.updated" }
+func (c Shell) Default() Shell                                   { return "shell" }
+func (c ShellCall) Default() ShellCall                           { return "shell_call" }
+func (c ShellCallOutput) Default() ShellCallOutput               { return "shell_call_output" }
+func (c Skill) Default() Skill                                   { return "skill" }
+func (c SkillReference) Default() SkillReference                 { return "skill_reference" }
+func (c SkillDeleted) Default() SkillDeleted                     { return "skill.deleted" }
+func (c SkillVersion) Default() SkillVersion                     { return "skill.version" }
+func (c SkillVersionDeleted) Default() SkillVersionDeleted       { return "skill.version.deleted" }
 func (c Static) Default() Static                                 { return "static" }
 func (c StringCheck) Default() StringCheck                       { return "string_check" }
 func (c SubmitToolOutputs) Default() SubmitToolOutputs           { return "submit_tool_outputs" }
@@ -660,13 +757,19 @@ func (c ThreadRunStepFailed) Default() ThreadRunStepFailed       { return "threa
 func (c ThreadRunStepInProgress) Default() ThreadRunStepInProgress {
 	return "thread.run.step.in_progress"
 }
-func (c Tokens) Default() Tokens                           { return "tokens" }
-func (c Tool) Default() Tool                               { return "tool" }
-func (c ToolCalls) Default() ToolCalls                     { return "tool_calls" }
-func (c ToolExecutionError) Default() ToolExecutionError   { return "tool_execution_error" }
-func (c TranscriptTextDelta) Default() TranscriptTextDelta { return "transcript.text.delta" }
-func (c TranscriptTextDone) Default() TranscriptTextDone   { return "transcript.text.done" }
-func (c Transcription) Default() Transcription             { return "transcription" }
+func (c Timeout) Default() Timeout                             { return "timeout" }
+func (c Tokens) Default() Tokens                               { return "tokens" }
+func (c Tool) Default() Tool                                   { return "tool" }
+func (c ToolCalls) Default() ToolCalls                         { return "tool_calls" }
+func (c ToolExecutionError) Default() ToolExecutionError       { return "tool_execution_error" }
+func (c ToolSearch) Default() ToolSearch                       { return "tool_search" }
+func (c ToolSearchCall) Default() ToolSearchCall               { return "tool_search_call" }
+func (c ToolSearchOutput) Default() ToolSearchOutput           { return "tool_search_output" }
+func (c Transcribe) Default() Transcribe                       { return "transcribe" }
+func (c TranscriptTextDelta) Default() TranscriptTextDelta     { return "transcript.text.delta" }
+func (c TranscriptTextDone) Default() TranscriptTextDone       { return "transcript.text.done" }
+func (c TranscriptTextSegment) Default() TranscriptTextSegment { return "transcript.text.segment" }
+func (c Transcription) Default() Transcription                 { return "transcription" }
 func (c TranscriptionSessionUpdate) Default() TranscriptionSessionUpdate {
 	return "transcription_session.update"
 }
@@ -674,6 +777,7 @@ func (c TranscriptionSessionUpdated) Default() TranscriptionSessionUpdated {
 	return "transcription_session.updated"
 }
 func (c Type) Default() Type                             { return "type" }
+func (c UpdateFile) Default() UpdateFile                 { return "update_file" }
 func (c Upload) Default() Upload                         { return "upload" }
 func (c UploadPart) Default() UploadPart                 { return "upload.part" }
 func (c URL) Default() URL                               { return "url" }
@@ -690,15 +794,24 @@ func (c VectorStoreFilesBatch) Default() VectorStoreFilesBatch   { return "vecto
 func (c VectorStoreSearchResultsPage) Default() VectorStoreSearchResultsPage {
 	return "vector_store.search_results.page"
 }
+func (c Video) Default() Video                 { return "video" }
+func (c VideoDeleted) Default() VideoDeleted   { return "video.deleted" }
 func (c Wait) Default() Wait                   { return "wait" }
 func (c Wandb) Default() Wandb                 { return "wandb" }
 func (c WebSearchCall) Default() WebSearchCall { return "web_search_call" }
 
+func (c Active) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
 func (c AllowedTools) MarshalJSON() ([]byte, error)            { return marshalString(c) }
+func (c Allowlist) MarshalJSON() ([]byte, error)               { return marshalString(c) }
+func (c ApplicationZip) MarshalJSON() ([]byte, error)          { return marshalString(c) }
+func (c ApplyPatch) MarshalJSON() ([]byte, error)              { return marshalString(c) }
+func (c ApplyPatchCall) MarshalJSON() ([]byte, error)          { return marshalString(c) }
+func (c ApplyPatchCallOutput) MarshalJSON() ([]byte, error)    { return marshalString(c) }
 func (c Approximate) MarshalJSON() ([]byte, error)             { return marshalString(c) }
 func (c Assistant) MarshalJSON() ([]byte, error)               { return marshalString(c) }
 func (c AssistantDeleted) MarshalJSON() ([]byte, error)        { return marshalString(c) }
 func (c Auto) MarshalJSON() ([]byte, error)                    { return marshalString(c) }
+func (c Base64) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
 func (c Batch) MarshalJSON() ([]byte, error)                   { return marshalString(c) }
 func (c BatchCancelled) MarshalJSON() ([]byte, error)          { return marshalString(c) }
 func (c BatchCompleted) MarshalJSON() ([]byte, error)          { return marshalString(c) }
@@ -707,14 +820,29 @@ func (c BatchFailed) MarshalJSON() ([]byte, error)             { return marshalS
 func (c ChatCompletion) MarshalJSON() ([]byte, error)          { return marshalString(c) }
 func (c ChatCompletionChunk) MarshalJSON() ([]byte, error)     { return marshalString(c) }
 func (c ChatCompletionDeleted) MarshalJSON() ([]byte, error)   { return marshalString(c) }
+func (c ChatKitAssistantMessage) MarshalJSON() ([]byte, error) { return marshalString(c) }
+func (c ChatKitClientToolCall) MarshalJSON() ([]byte, error)   { return marshalString(c) }
+func (c ChatKitSession) MarshalJSON() ([]byte, error)          { return marshalString(c) }
+func (c ChatKitTask) MarshalJSON() ([]byte, error)             { return marshalString(c) }
+func (c ChatKitTaskGroup) MarshalJSON() ([]byte, error)        { return marshalString(c) }
+func (c ChatKitThread) MarshalJSON() ([]byte, error)           { return marshalString(c) }
+func (c ChatKitThreadItem) MarshalJSON() ([]byte, error)       { return marshalString(c) }
+func (c ChatKitThreadDeleted) MarshalJSON() ([]byte, error)    { return marshalString(c) }
+func (c ChatKitUserMessage) MarshalJSON() ([]byte, error)      { return marshalString(c) }
+func (c ChatKitWidget) MarshalJSON() ([]byte, error)           { return marshalString(c) }
 func (c CheckpointPermission) MarshalJSON() ([]byte, error)    { return marshalString(c) }
 func (c Click) MarshalJSON() ([]byte, error)                   { return marshalString(c) }
+func (c Closed) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
 func (c CodeInterpreter) MarshalJSON() ([]byte, error)         { return marshalString(c) }
 func (c CodeInterpreterCall) MarshalJSON() ([]byte, error)     { return marshalString(c) }
+func (c Compaction) MarshalJSON() ([]byte, error)              { return marshalString(c) }
+func (c Computer) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c ComputerCallOutput) MarshalJSON() ([]byte, error)      { return marshalString(c) }
 func (c ComputerScreenshot) MarshalJSON() ([]byte, error)      { return marshalString(c) }
 func (c ComputerUsePreview) MarshalJSON() ([]byte, error)      { return marshalString(c) }
+func (c ContainerAuto) MarshalJSON() ([]byte, error)           { return marshalString(c) }
 func (c ContainerFileCitation) MarshalJSON() ([]byte, error)   { return marshalString(c) }
+func (c ContainerReference) MarshalJSON() ([]byte, error)      { return marshalString(c) }
 func (c ContainerFile) MarshalJSON() ([]byte, error)           { return marshalString(c) }
 func (c Content) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
 func (c Conversation) MarshalJSON() ([]byte, error)            { return marshalString(c) }
@@ -742,11 +870,14 @@ func (c ConversationItemRetrieve) MarshalJSON() ([]byte, error)              { r
 func (c ConversationItemRetrieved) MarshalJSON() ([]byte, error)             { return marshalString(c) }
 func (c ConversationItemTruncate) MarshalJSON() ([]byte, error)              { return marshalString(c) }
 func (c ConversationItemTruncated) MarshalJSON() ([]byte, error)             { return marshalString(c) }
+func (c CreateFile) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c CreatedAt) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c Custom) MarshalJSON() ([]byte, error)                                { return marshalString(c) }
 func (c CustomToolCall) MarshalJSON() ([]byte, error)                        { return marshalString(c) }
 func (c CustomToolCallOutput) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
+func (c DeleteFile) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c Developer) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
+func (c Disabled) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
 func (c DoubleClick) MarshalJSON() ([]byte, error)                           { return marshalString(c) }
 func (c Drag) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
 func (c Duration) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
@@ -756,12 +887,13 @@ func (c EvalRunCanceled) MarshalJSON() ([]byte, error)                       { r
 func (c EvalRunFailed) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
 func (c EvalRunSucceeded) MarshalJSON() ([]byte, error)                      { return marshalString(c) }
 func (c Exec) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
+func (c Exit) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
 func (c File) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
 func (c FileCitation) MarshalJSON() ([]byte, error)                          { return marshalString(c) }
 func (c FilePath) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
 func (c FileSearch) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c FileSearchCall) MarshalJSON() ([]byte, error)                        { return marshalString(c) }
-func (c Find) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
+func (c FindInPage) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c FineTuningJob) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
 func (c FineTuningJobCancelled) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c FineTuningJobCheckpoint) MarshalJSON() ([]byte, error)               { return marshalString(c) }
@@ -783,12 +915,14 @@ func (c ImageGenerationCompleted) MarshalJSON() ([]byte, error)              { r
 func (c ImageGenerationPartialImage) MarshalJSON() ([]byte, error)           { return marshalString(c) }
 func (c ImageURL) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
 func (c Inf) MarshalJSON() ([]byte, error)                                   { return marshalString(c) }
+func (c Inline) MarshalJSON() ([]byte, error)                                { return marshalString(c) }
 func (c InputAudio) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c InputAudioBufferAppend) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c InputAudioBufferClear) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
 func (c InputAudioBufferCleared) MarshalJSON() ([]byte, error)               { return marshalString(c) }
 func (c InputAudioBufferCommit) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c InputAudioBufferCommitted) MarshalJSON() ([]byte, error)             { return marshalString(c) }
+func (c InputAudioBufferDtmfEventReceived) MarshalJSON() ([]byte, error)     { return marshalString(c) }
 func (c InputAudioBufferSpeechStarted) MarshalJSON() ([]byte, error)         { return marshalString(c) }
 func (c InputAudioBufferSpeechStopped) MarshalJSON() ([]byte, error)         { return marshalString(c) }
 func (c InputAudioBufferTimeoutTriggered) MarshalJSON() ([]byte, error)      { return marshalString(c) }
@@ -801,9 +935,11 @@ func (c Keypress) MarshalJSON() ([]byte, error)                              { r
 func (c LabelModel) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c LastActiveAt) MarshalJSON() ([]byte, error)                          { return marshalString(c) }
 func (c List) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
+func (c Local) MarshalJSON() ([]byte, error)                                 { return marshalString(c) }
 func (c LocalShell) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c LocalShellCall) MarshalJSON() ([]byte, error)                        { return marshalString(c) }
 func (c LocalShellCallOutput) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
+func (c Locked) MarshalJSON() ([]byte, error)                                { return marshalString(c) }
 func (c Logs) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
 func (c Mcp) MarshalJSON() ([]byte, error)                                   { return marshalString(c) }
 func (c McpApprovalRequest) MarshalJSON() ([]byte, error)                    { return marshalString(c) }
@@ -818,6 +954,7 @@ func (c MessageCreation) MarshalJSON() ([]byte, error)                       { r
 func (c Model) MarshalJSON() ([]byte, error)                                 { return marshalString(c) }
 func (c Move) MarshalJSON() ([]byte, error)                                  { return marshalString(c) }
 func (c Multi) MarshalJSON() ([]byte, error)                                 { return marshalString(c) }
+func (c Namespace) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c OpenPage) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
 func (c Other) MarshalJSON() ([]byte, error)                                 { return marshalString(c) }
 func (c OutputAudio) MarshalJSON() ([]byte, error)                           { return marshalString(c) }
@@ -828,6 +965,7 @@ func (c OutputAudioBufferStopped) MarshalJSON() ([]byte, error)              { r
 func (c OutputText) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c ProtocolError) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
 func (c Python) MarshalJSON() ([]byte, error)                                { return marshalString(c) }
+func (c QuotedText) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c RateLimitsUpdated) MarshalJSON() ([]byte, error)                     { return marshalString(c) }
 func (c Realtime) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
 func (c RealtimeCallIncoming) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
@@ -848,6 +986,7 @@ func (c ResponseCodeInterpreterCallInProgress) MarshalJSON() ([]byte, error) { r
 func (c ResponseCodeInterpreterCallInterpreting) MarshalJSON() ([]byte, error) {
 	return marshalString(c)
 }
+func (c ResponseCompaction) MarshalJSON() ([]byte, error)                    { return marshalString(c) }
 func (c ResponseCompleted) MarshalJSON() ([]byte, error)                     { return marshalString(c) }
 func (c ResponseContentPartAdded) MarshalJSON() ([]byte, error)              { return marshalString(c) }
 func (c ResponseContentPartDone) MarshalJSON() ([]byte, error)               { return marshalString(c) }
@@ -870,6 +1009,7 @@ func (c ResponseImageGenerationCallPartialImage) MarshalJSON() ([]byte, error) {
 }
 func (c ResponseInProgress) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
 func (c ResponseIncomplete) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
+func (c ResponseInputTokens) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c ResponseMcpCallArgumentsDelta) MarshalJSON() ([]byte, error)      { return marshalString(c) }
 func (c ResponseMcpCallArgumentsDone) MarshalJSON() ([]byte, error)       { return marshalString(c) }
 func (c ResponseMcpCallCompleted) MarshalJSON() ([]byte, error)           { return marshalString(c) }
@@ -909,6 +1049,14 @@ func (c ServerVad) MarshalJSON() ([]byte, error)                          { retu
 func (c SessionCreated) MarshalJSON() ([]byte, error)                     { return marshalString(c) }
 func (c SessionUpdate) MarshalJSON() ([]byte, error)                      { return marshalString(c) }
 func (c SessionUpdated) MarshalJSON() ([]byte, error)                     { return marshalString(c) }
+func (c Shell) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
+func (c ShellCall) MarshalJSON() ([]byte, error)                          { return marshalString(c) }
+func (c ShellCallOutput) MarshalJSON() ([]byte, error)                    { return marshalString(c) }
+func (c Skill) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
+func (c SkillReference) MarshalJSON() ([]byte, error)                     { return marshalString(c) }
+func (c SkillDeleted) MarshalJSON() ([]byte, error)                       { return marshalString(c) }
+func (c SkillVersion) MarshalJSON() ([]byte, error)                       { return marshalString(c) }
+func (c SkillVersionDeleted) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c Static) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c StringCheck) MarshalJSON() ([]byte, error)                        { return marshalString(c) }
 func (c SubmitToolOutputs) MarshalJSON() ([]byte, error)                  { return marshalString(c) }
@@ -946,16 +1094,23 @@ func (c ThreadRunStepDelta) MarshalJSON() ([]byte, error)                 { retu
 func (c ThreadRunStepExpired) MarshalJSON() ([]byte, error)               { return marshalString(c) }
 func (c ThreadRunStepFailed) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c ThreadRunStepInProgress) MarshalJSON() ([]byte, error)            { return marshalString(c) }
+func (c Timeout) MarshalJSON() ([]byte, error)                            { return marshalString(c) }
 func (c Tokens) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c Tool) MarshalJSON() ([]byte, error)                               { return marshalString(c) }
 func (c ToolCalls) MarshalJSON() ([]byte, error)                          { return marshalString(c) }
 func (c ToolExecutionError) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
+func (c ToolSearch) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
+func (c ToolSearchCall) MarshalJSON() ([]byte, error)                     { return marshalString(c) }
+func (c ToolSearchOutput) MarshalJSON() ([]byte, error)                   { return marshalString(c) }
+func (c Transcribe) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
 func (c TranscriptTextDelta) MarshalJSON() ([]byte, error)                { return marshalString(c) }
 func (c TranscriptTextDone) MarshalJSON() ([]byte, error)                 { return marshalString(c) }
+func (c TranscriptTextSegment) MarshalJSON() ([]byte, error)              { return marshalString(c) }
 func (c Transcription) MarshalJSON() ([]byte, error)                      { return marshalString(c) }
 func (c TranscriptionSessionUpdate) MarshalJSON() ([]byte, error)         { return marshalString(c) }
 func (c TranscriptionSessionUpdated) MarshalJSON() ([]byte, error)        { return marshalString(c) }
 func (c Type) MarshalJSON() ([]byte, error)                               { return marshalString(c) }
+func (c UpdateFile) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
 func (c Upload) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c UploadPart) MarshalJSON() ([]byte, error)                         { return marshalString(c) }
 func (c URL) MarshalJSON() ([]byte, error)                                { return marshalString(c) }
@@ -968,6 +1123,8 @@ func (c VectorStoreFileContentPage) MarshalJSON() ([]byte, error)         { retu
 func (c VectorStoreFileDeleted) MarshalJSON() ([]byte, error)             { return marshalString(c) }
 func (c VectorStoreFilesBatch) MarshalJSON() ([]byte, error)              { return marshalString(c) }
 func (c VectorStoreSearchResultsPage) MarshalJSON() ([]byte, error)       { return marshalString(c) }
+func (c Video) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
+func (c VideoDeleted) MarshalJSON() ([]byte, error)                       { return marshalString(c) }
 func (c Wait) MarshalJSON() ([]byte, error)                               { return marshalString(c) }
 func (c Wandb) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
 func (c WebSearchCall) MarshalJSON() ([]byte, error)                      { return marshalString(c) }

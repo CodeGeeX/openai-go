@@ -3,9 +3,9 @@
 package realtime
 
 import (
-	"github.com/openai/openai-go/v2/internal/apierror"
-	"github.com/openai/openai-go/v2/packages/param"
-	"github.com/openai/openai-go/v2/shared"
+	"github.com/openai/openai-go/v3/internal/apierror"
+	"github.com/openai/openai-go/v3/packages/param"
+	"github.com/openai/openai-go/v3/shared"
 )
 
 // aliased to make [param.APIUnion] private when embedding
@@ -17,7 +17,100 @@ type paramObj = param.APIObject
 type Error = apierror.Error
 
 // This is an alias to an internal type.
+type AllModels = shared.AllModels
+
+// Equals "o1-pro"
+const AllModelsO1Pro = shared.AllModelsO1Pro
+
+// Equals "o1-pro-2025-03-19"
+const AllModelsO1Pro2025_03_19 = shared.AllModelsO1Pro2025_03_19
+
+// Equals "o3-pro"
+const AllModelsO3Pro = shared.AllModelsO3Pro
+
+// Equals "o3-pro-2025-06-10"
+const AllModelsO3Pro2025_06_10 = shared.AllModelsO3Pro2025_06_10
+
+// Equals "o3-deep-research"
+const AllModelsO3DeepResearch = shared.AllModelsO3DeepResearch
+
+// Equals "o3-deep-research-2025-06-26"
+const AllModelsO3DeepResearch2025_06_26 = shared.AllModelsO3DeepResearch2025_06_26
+
+// Equals "o4-mini-deep-research"
+const AllModelsO4MiniDeepResearch = shared.AllModelsO4MiniDeepResearch
+
+// Equals "o4-mini-deep-research-2025-06-26"
+const AllModelsO4MiniDeepResearch2025_06_26 = shared.AllModelsO4MiniDeepResearch2025_06_26
+
+// Equals "computer-use-preview"
+const AllModelsComputerUsePreview = shared.AllModelsComputerUsePreview
+
+// Equals "computer-use-preview-2025-03-11"
+const AllModelsComputerUsePreview2025_03_11 = shared.AllModelsComputerUsePreview2025_03_11
+
+// Equals "gpt-5-codex"
+const AllModelsGPT5Codex = shared.AllModelsGPT5Codex
+
+// Equals "gpt-5-pro"
+const AllModelsGPT5Pro = shared.AllModelsGPT5Pro
+
+// Equals "gpt-5-pro-2025-10-06"
+const AllModelsGPT5Pro2025_10_06 = shared.AllModelsGPT5Pro2025_10_06
+
+// Equals "gpt-5.1-codex-max"
+const AllModelsGPT5_1CodexMax = shared.AllModelsGPT5_1CodexMax
+
+// This is an alias to an internal type.
 type ChatModel = shared.ChatModel
+
+// Equals "gpt-5.4"
+const ChatModelGPT5_4 = shared.ChatModelGPT5_4
+
+// Equals "gpt-5.4-mini"
+const ChatModelGPT5_4Mini = shared.ChatModelGPT5_4Mini
+
+// Equals "gpt-5.4-nano"
+const ChatModelGPT5_4Nano = shared.ChatModelGPT5_4Nano
+
+// Equals "gpt-5.4-mini-2026-03-17"
+const ChatModelGPT5_4Mini2026_03_17 = shared.ChatModelGPT5_4Mini2026_03_17
+
+// Equals "gpt-5.4-nano-2026-03-17"
+const ChatModelGPT5_4Nano2026_03_17 = shared.ChatModelGPT5_4Nano2026_03_17
+
+// Equals "gpt-5.3-chat-latest"
+const ChatModelGPT5_3ChatLatest = shared.ChatModelGPT5_3ChatLatest
+
+// Equals "gpt-5.2"
+const ChatModelGPT5_2 = shared.ChatModelGPT5_2
+
+// Equals "gpt-5.2-2025-12-11"
+const ChatModelGPT5_2_2025_12_11 = shared.ChatModelGPT5_2_2025_12_11
+
+// Equals "gpt-5.2-chat-latest"
+const ChatModelGPT5_2ChatLatest = shared.ChatModelGPT5_2ChatLatest
+
+// Equals "gpt-5.2-pro"
+const ChatModelGPT5_2Pro = shared.ChatModelGPT5_2Pro
+
+// Equals "gpt-5.2-pro-2025-12-11"
+const ChatModelGPT5_2Pro2025_12_11 = shared.ChatModelGPT5_2Pro2025_12_11
+
+// Equals "gpt-5.1"
+const ChatModelGPT5_1 = shared.ChatModelGPT5_1
+
+// Equals "gpt-5.1-2025-11-13"
+const ChatModelGPT5_1_2025_11_13 = shared.ChatModelGPT5_1_2025_11_13
+
+// Equals "gpt-5.1-codex"
+const ChatModelGPT5_1Codex = shared.ChatModelGPT5_1Codex
+
+// Equals "gpt-5.1-mini"
+const ChatModelGPT5_1Mini = shared.ChatModelGPT5_1Mini
+
+// Equals "gpt-5.1-chat-latest"
+const ChatModelGPT5_1ChatLatest = shared.ChatModelGPT5_1ChatLatest
 
 // Equals "gpt-5"
 const ChatModelGPT5 = shared.ChatModelGPT5
@@ -211,7 +304,8 @@ const ChatModelGPT3_5Turbo16k0613 = shared.ChatModelGPT3_5Turbo16k0613
 // This is an alias to an internal type.
 type ComparisonFilter = shared.ComparisonFilter
 
-// Specifies the comparison operator: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`.
+// Specifies the comparison operator: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`,
+// `nin`.
 //
 // - `eq`: equals
 // - `ne`: not equal
@@ -219,6 +313,8 @@ type ComparisonFilter = shared.ComparisonFilter
 // - `gte`: greater than or equal
 // - `lt`: less than
 // - `lte`: less than or equal
+// - `in`: in
+// - `nin`: not in
 //
 // This is an alias to an internal type.
 type ComparisonFilterType = shared.ComparisonFilterType
@@ -241,11 +337,20 @@ const ComparisonFilterTypeLt = shared.ComparisonFilterTypeLt
 // Equals "lte"
 const ComparisonFilterTypeLte = shared.ComparisonFilterTypeLte
 
+// Equals "in"
+const ComparisonFilterTypeIn = shared.ComparisonFilterTypeIn
+
+// Equals "nin"
+const ComparisonFilterTypeNin = shared.ComparisonFilterTypeNin
+
 // The value to compare against the attribute key; supports string, number, or
 // boolean types.
 //
 // This is an alias to an internal type.
 type ComparisonFilterValueUnion = shared.ComparisonFilterValueUnion
+
+// This is an alias to an internal type.
+type ComparisonFilterValueArrayItemUnion = shared.ComparisonFilterValueArrayItemUnion
 
 // A filter used to compare a specified attribute key to a given value using a
 // defined comparison operation.
@@ -258,6 +363,9 @@ type ComparisonFilterParam = shared.ComparisonFilterParam
 //
 // This is an alias to an internal type.
 type ComparisonFilterValueUnionParam = shared.ComparisonFilterValueUnionParam
+
+// This is an alias to an internal type.
+type ComparisonFilterValueArrayItemUnionParam = shared.ComparisonFilterValueArrayItemUnionParam
 
 // Combine multiple filters using `and` or `or`.
 //
@@ -340,6 +448,15 @@ type FunctionParameters = shared.FunctionParameters
 // This is an alias to an internal type.
 type Metadata = shared.Metadata
 
+// This is an alias to an internal type.
+type OAuthErrorCode = shared.OAuthErrorCode
+
+// Equals "invalid_grant"
+const OAuthErrorCodeInvalidGrant = shared.OAuthErrorCodeInvalidGrant
+
+// Equals "invalid_subject_token"
+const OAuthErrorCodeInvalidSubjectToken = shared.OAuthErrorCodeInvalidSubjectToken
+
 // **gpt-5 and o-series models only**
 //
 // Configuration options for
@@ -370,6 +487,9 @@ const ReasoningGenerateSummaryDetailed = shared.ReasoningGenerateSummaryDetailed
 // debugging and understanding the model's reasoning process. One of `auto`,
 // `concise`, or `detailed`.
 //
+// `concise` is supported for `computer-use-preview` models and all reasoning
+// models after `gpt-5`.
+//
 // This is an alias to an internal type.
 type ReasoningSummary = shared.ReasoningSummary
 
@@ -392,12 +512,23 @@ type ReasoningParam = shared.ReasoningParam
 
 // Constrains effort on reasoning for
 // [reasoning models](https://platform.openai.com/docs/guides/reasoning). Currently
-// supported values are `minimal`, `low`, `medium`, and `high`. Reducing reasoning
-// effort can result in faster responses and fewer tokens used on reasoning in a
-// response.
+// supported values are `none`, `minimal`, `low`, `medium`, `high`, and `xhigh`.
+// Reducing reasoning effort can result in faster responses and fewer tokens used
+// on reasoning in a response.
+//
+//   - `gpt-5.1` defaults to `none`, which does not perform reasoning. The supported
+//     reasoning values for `gpt-5.1` are `none`, `low`, `medium`, and `high`. Tool
+//     calls are supported for all reasoning values in gpt-5.1.
+//   - All models before `gpt-5.1` default to `medium` reasoning effort, and do not
+//     support `none`.
+//   - The `gpt-5-pro` model defaults to (and only supports) `high` reasoning effort.
+//   - `xhigh` is supported for all models after `gpt-5.1-codex-max`.
 //
 // This is an alias to an internal type.
 type ReasoningEffort = shared.ReasoningEffort
+
+// Equals "none"
+const ReasoningEffortNone = shared.ReasoningEffortNone
 
 // Equals "minimal"
 const ReasoningEffortMinimal = shared.ReasoningEffortMinimal
@@ -410,6 +541,9 @@ const ReasoningEffortMedium = shared.ReasoningEffortMedium
 
 // Equals "high"
 const ReasoningEffortHigh = shared.ReasoningEffortHigh
+
+// Equals "xhigh"
+const ReasoningEffortXhigh = shared.ReasoningEffortXhigh
 
 // JSON object response format. An older method of generating JSON responses. Using
 // `json_schema` is recommended for models that support it. Note that the model
@@ -494,3 +628,12 @@ const ResponsesModelComputerUsePreview2025_03_11 = shared.ResponsesModelComputer
 
 // Equals "gpt-5-codex"
 const ResponsesModelGPT5Codex = shared.ResponsesModelGPT5Codex
+
+// Equals "gpt-5-pro"
+const ResponsesModelGPT5Pro = shared.ResponsesModelGPT5Pro
+
+// Equals "gpt-5-pro-2025-10-06"
+const ResponsesModelGPT5Pro2025_10_06 = shared.ResponsesModelGPT5Pro2025_10_06
+
+// Equals "gpt-5.1-codex-max"
+const ResponsesModelGPT5_1CodexMax = shared.ResponsesModelGPT5_1CodexMax

@@ -9,14 +9,16 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/openai/openai-go/v2/internal/apijson"
-	"github.com/openai/openai-go/v2/internal/requestconfig"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/packages/pagination"
-	"github.com/openai/openai-go/v2/packages/respjson"
-	"github.com/openai/openai-go/v2/shared/constant"
+	"github.com/openai/openai-go/v3/internal/apijson"
+	"github.com/openai/openai-go/v3/internal/requestconfig"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/packages/pagination"
+	"github.com/openai/openai-go/v3/packages/respjson"
+	"github.com/openai/openai-go/v3/shared/constant"
 )
 
+// List and describe the various models available in the API.
+//
 // ModelService contains methods and other services that help with interacting with
 // the openai API.
 //
@@ -42,11 +44,11 @@ func (r *ModelService) Get(ctx context.Context, model string, opts ...option.Req
 	opts = slices.Concat(r.Options, opts)
 	if model == "" {
 		err = errors.New("missing required model parameter")
-		return
+		return nil, err
 	}
 	path := fmt.Sprintf("models/%s", model)
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
-	return
+	return res, err
 }
 
 // Lists the currently available models, and provides basic information about each
@@ -80,23 +82,23 @@ func (r *ModelService) Delete(ctx context.Context, model string, opts ...option.
 	opts = slices.Concat(r.Options, opts)
 	if model == "" {
 		err = errors.New("missing required model parameter")
-		return
+		return nil, err
 	}
 	path := fmt.Sprintf("models/%s", model)
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
-	return
+	return res, err
 }
 
 // Describes an OpenAI model offering that can be used with the API.
 type Model struct {
 	// The model identifier, which can be referenced in the API endpoints.
-	ID string `json:"id,required"`
+	ID string `json:"id" api:"required"`
 	// The Unix timestamp (in seconds) when the model was created.
-	Created int64 `json:"created,required"`
+	Created int64 `json:"created" api:"required"`
 	// The object type, which is always "model".
-	Object constant.Model `json:"object,required"`
+	Object constant.Model `json:"object" default:"model"`
 	// The organization that owns the model.
-	OwnedBy string `json:"owned_by,required"`
+	OwnedBy string `json:"owned_by" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field
@@ -115,9 +117,9 @@ func (r *Model) UnmarshalJSON(data []byte) error {
 }
 
 type ModelDeleted struct {
-	ID      string `json:"id,required"`
-	Deleted bool   `json:"deleted,required"`
-	Object  string `json:"object,required"`
+	ID      string `json:"id" api:"required"`
+	Deleted bool   `json:"deleted" api:"required"`
+	Object  string `json:"object" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field

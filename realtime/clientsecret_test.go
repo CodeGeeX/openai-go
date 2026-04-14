@@ -8,12 +8,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/internal/testutil"
-	"github.com/openai/openai-go/v2/option"
-	"github.com/openai/openai-go/v2/realtime"
-	"github.com/openai/openai-go/v2/responses"
-	"github.com/openai/openai-go/v2/shared/constant"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/internal/testutil"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/realtime"
+	"github.com/openai/openai-go/v3/responses"
+	"github.com/openai/openai-go/v3/shared/constant"
 )
 
 func TestClientSecretNewWithOptionalParams(t *testing.T) {
@@ -70,7 +70,9 @@ func TestClientSecretNewWithOptionalParams(t *testing.T) {
 							},
 						},
 						Speed: openai.Float(0.25),
-						Voice: realtime.RealtimeAudioConfigOutputVoiceAlloy,
+						Voice: realtime.RealtimeAudioConfigOutputVoiceUnionParam{
+							OfString: openai.String("string"),
+						},
 					},
 				},
 				Include:      []string{"item.input_audio_transcription.logprobs"},
@@ -96,7 +98,7 @@ func TestClientSecretNewWithOptionalParams(t *testing.T) {
 					OfFunction: &realtime.RealtimeFunctionToolParam{
 						Description: openai.String("description"),
 						Name:        openai.String("name"),
-						Parameters:  map[string]interface{}{},
+						Parameters:  map[string]any{},
 						Type:        realtime.RealtimeFunctionToolTypeFunction,
 					},
 				}},

@@ -11,8 +11,9 @@ import (
 	"net/http"
 	"strings"
 
-	shimjson "github.com/openai/openai-go/v3/internal/encoding/json"
 	"github.com/tidwall/gjson"
+
+	shimjson "github.com/openai/openai-go/v3/internal/encoding/json"
 )
 
 type Decoder interface {
@@ -177,7 +178,9 @@ func (s *Stream[T]) Next() bool {
 		if s.done {
 			continue
 		}
-
+		if len(s.decoder.Event().Data) == 0 {
+			continue
+		}
 		if bytes.HasPrefix(s.decoder.Event().Data, []byte("[DONE]")) {
 			// In this case we don't break because we still want to iterate through the full stream.
 			s.done = true
